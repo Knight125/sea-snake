@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://bf1bspkwfxj77"]
+
+[ext_resource type="Script" uid="uid://bwnnlwa0i8xvw" path="res://main.gd" id="1_r0du0"]
+[ext_resource type="Texture2D" uid="uid://qchi2jqr7d4d" path="res://Assets/Graphics/Snake_spritesheet.png" id="1_uu6xs"]
+[ext_resource type="Texture2D" uid="uid://dyagj52g4eyg8" path="res://Assets/Graphics/apple.png" id="2_r0du0"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cm0pq"]
+texture = ExtResource("1_uu6xs")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fos0i"]
+texture = ExtResource("2_r0du0")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_rxg2q"]
+tile_size = Vector2i(40, 40)
+sources/0 = SubResource("TileSetAtlasSource_cm0pq")
+sources/1 = SubResource("TileSetAtlasSource_fos0i")
+
+[node name="Main" type="Node"]
+script = ExtResource("1_r0du0")
+
+[node name="SnakeApple" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_rxg2q")
+
+[node name="MoveSnake" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
+
+[connection signal="timeout" from="MoveSnake" to="." method="_on_move_snake_timeout"]
