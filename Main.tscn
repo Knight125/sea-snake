@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwnnlwa0i8xvw" path="res://Scripts/main.gd" id="1_r0du0"]
 [ext_resource type="Texture2D" uid="uid://qchi2jqr7d4d" path="res://Assets/Graphics/Snake_spritesheet.png" id="1_uu6xs"]
-[ext_resource type="Texture2D" uid="uid://c44l4feo570y" path="res://Assets/Graphics/grass.png" id="2_cm0pq"]
+[ext_resource type="Texture2D" uid="uid://d2ikh047ixvvf" path="res://Assets/Graphics/OceanBackgroundMoreOcean.png" id="2_3dxm6"]
 [ext_resource type="Texture2D" uid="uid://dyagj52g4eyg8" path="res://Assets/Graphics/apple.png" id="2_r0du0"]
 [ext_resource type="PackedScene" uid="uid://yspdsse72lyw" path="res://ui.tscn" id="5_fos0i"]
 [ext_resource type="AudioStream" uid="uid://mkhrfqde72i5" path="res://Assets/Sounds/apple_bite.ogg" id="6_3dxm6"]
@@ -46,7 +46,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_cm0pq")
+texture = ExtResource("2_3dxm6")
 stretch_mode = 1
 
 [node name="SnakeApple" type="TileMapLayer" parent="."]
