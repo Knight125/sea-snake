@@ -3,6 +3,7 @@ class_name Main
 
 @onready var snake_apple_layer: TileMapLayer = $SnakeApple
 @onready var crunch: AudioStreamPlayer2D = $Crunch
+@onready var game_over_controls: Control = $CanvasLayer/GameOverControls
 
 @export var snake_head_tile: Vector2i
 
@@ -19,6 +20,7 @@ var add_apple = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	GlobalSignal.restart.connect(reset)
 	_place_apple()
 	_draw_apple()
 	
@@ -36,13 +38,17 @@ func _check_apple_eaten():
 func _check_game_over():
 	var head = snake_body[0]
 	if(head.x > 20 || head.y < 0 || head.x < 0 || head.y > 20):
-		reset()
+		#reset()
+		game_over()
 	
 	for block in snake_body.slice(1,snake_body.size()-1):
 		if block == head:
-			reset()
+			#reset()
+			game_over()
 		
 func reset():
+	game_over_controls.visible = false
+	print("here")
 	snake_body = [Vector2i(13,10),Vector2i(14,10), Vector2i(15,10)]
 	snake_direction = Vector2i(-1,0)
 	GlobalSignal.update_score.emit(0)
@@ -149,3 +155,5 @@ func _input(event: InputEvent) -> void:
 		if not snake_direction == Vector2i(-1,0):
 			snake_direction = Vector2i(1,0)
 			
+func game_over():
+	game_over_controls.visible = true
