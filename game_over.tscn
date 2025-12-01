@@ -18,7 +18,7 @@ grow_vertical = 2
 script = ExtResource("1_y26ei")
 
 [node name="Panel" type="Panel" parent="."]
-custom_minimum_size = Vector2(300, 200)
+custom_minimum_size = Vector2(400, 200)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -51,10 +51,19 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TrashCollected" type="Label" parent="Panel/VBoxContainer"]
 layout_mode = 2
 text = "You collected 0 cans!"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Title: Did you even try?"
+horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="Panel/VBoxContainer"]
 layout_mode = 2

@@ -22,7 +22,6 @@ var add_apple = false
 func _ready() -> void:
 	GlobalSignal.restart.connect(reset)
 	_place_apple()
-	_draw_apple()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -37,7 +36,7 @@ func _check_apple_eaten():
 
 func _check_game_over():
 	var head = snake_body[0]
-	if(head.x > 20 || head.y < 0 || head.x < 0 || head.y > 20):
+	if(head.x >= 20 || head.y <= 0 || head.x < 0 || head.y >= 20):
 		GlobalSignal.game_end.emit(snake_body.size()-3)
 		game_over()
 	
@@ -63,8 +62,7 @@ func _place_apple():
 		x = randi_range(0, 19)
 		y = randi_range(1, 19)
 		apple_position = Vector2i(x,y)
-		
-func _draw_apple():
+	
 	snake_apple_layer.set_cell(apple_position,APPLE_SOURCE_ID, APPLE)
 	
 func _draw_snake():
@@ -130,13 +128,12 @@ func _move_snake():
 		snake_body.pop_back()
 	
 func _clear_snake_tiles():
-	var snake_blocks = snake_apple_layer.get_used_cells_by_id(SNAKE_HEAD_SOURCE_ID)
-	for block in snake_blocks:
+	#var snake_blocks = snake_apple_layer.get_used_cells_by_id(SNAKE_HEAD_SOURCE_ID)
+	for block in snake_body:
 		snake_apple_layer.set_cell(block,-1)
 
 func _on_move_snake_timeout() -> void:
 	_move_snake()
-	_draw_apple()
 	_draw_snake()
 	_check_apple_eaten()
 

@@ -13,7 +13,7 @@ config_version=5
 config/name="SeaSnake"
 run/main_scene="uid://bf1bspkwfxj77"
 config/features=PackedStringArray("4.5", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Assets/Graphics/Icon.png"
 
 [autoload]
 
