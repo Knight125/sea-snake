@@ -2,6 +2,8 @@ extends Node
 class_name Main
 
 @onready var snake_apple_layer: TileMapLayer = $SnakeApple
+@onready var crunch: AudioStreamPlayer2D = $Crunch
+
 @export var snake_head_tile: Vector2i
 
 const SNAKE_HEAD_RIGHT = Vector2i(2,0)
@@ -29,6 +31,7 @@ func _check_apple_eaten():
 		_place_apple()
 		add_apple = true
 		GlobalSignal.update_score.emit(snake_body.size()-2)
+		crunch.play()
 
 func _check_game_over():
 	var head = snake_body[0]
@@ -47,10 +50,15 @@ func reset():
 
 func _place_apple():
 	randomize()
-	var x = randi() % 20
-	var y = randi() % 20
+	var x = randi_range(0, 19)
+	var y = randi_range(1, 19)
 	apple_position = Vector2i(x,y)
 	
+	while snake_body.has(apple_position):
+		x = randi_range(0, 19)
+		y = randi_range(1, 19)
+		apple_position = Vector2i(x,y)
+		
 func _draw_apple():
 	snake_apple_layer.set_cell(apple_position,APPLE_SOURCE_ID, APPLE)
 	
