@@ -10,8 +10,8 @@ class_name Main
 const SNAKE_HEAD_RIGHT = Vector2i(2,0)
 const SNAKE_BODY_SQUARE = Vector2i(7,0)
 const APPLE = Vector2i(0,0)
-const SNAKE_HEAD_SOURCE_ID = 0
-const APPLE_SOURCE_ID = 1
+const SNAKE_HEAD_SOURCE_ID = 3
+const APPLE_SOURCE_ID = 2
 
 var snake_body = [Vector2i(13,10),Vector2i(14,10), Vector2i(15,10)]
 var snake_direction = Vector2i(-1,0)
@@ -38,17 +38,16 @@ func _check_apple_eaten():
 func _check_game_over():
 	var head = snake_body[0]
 	if(head.x > 20 || head.y < 0 || head.x < 0 || head.y > 20):
-		#reset()
+		GlobalSignal.game_end.emit(snake_body.size()-3)
 		game_over()
 	
 	for block in snake_body.slice(1,snake_body.size()-1):
 		if block == head:
-			#reset()
+			GlobalSignal.game_end.emit(snake_body.size()-3)
 			game_over()
 		
 func reset():
 	game_over_controls.visible = false
-	print("here")
 	snake_body = [Vector2i(13,10),Vector2i(14,10), Vector2i(15,10)]
 	snake_direction = Vector2i(-1,0)
 	GlobalSignal.update_score.emit(0)

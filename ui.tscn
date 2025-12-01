@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://yspdsse72lyw"]
 
 [ext_resource type="Script" uid="uid://dadimpbnuwp2p" path="res://Scripts/ui.gd" id="1_fyqef"]
-[ext_resource type="Texture2D" uid="uid://dyagj52g4eyg8" path="res://Assets/Graphics/apple.png" id="2_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://djy88ycjw6uox" path="res://Assets/Graphics/crumpledSodaCanSmall.png" id="2_m6e0p"]
 
 [node name="UI" type="Control"]
 layout_mode = 3
@@ -16,7 +16,7 @@ layout_mode = 0
 offset_right = 691.0
 offset_bottom = 40.0
 size_flags_horizontal = 3
-color = Color(0.20784314, 0.23921569, 0.7058824, 1)
+color = Color(0.43529412, 0.8509804, 0.8, 1)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(800, 0)
@@ -30,4 +30,4 @@ texture = ExtResource("2_m6e0p")
 
 [node name="Score" type="Label" parent="HBoxContainer"]
 layout_mode = 2
-text = "Score: 0"
+text = "Trash Collected: 0"

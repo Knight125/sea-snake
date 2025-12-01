@@ -1,12 +1,14 @@
-[gd_scene load_steps=12 format=3 uid="uid://bf1bspkwfxj77"]
+[gd_scene load_steps=16 format=3 uid="uid://bf1bspkwfxj77"]
 
 [ext_resource type="Script" uid="uid://bwnnlwa0i8xvw" path="res://Scripts/main.gd" id="1_r0du0"]
 [ext_resource type="Texture2D" uid="uid://qchi2jqr7d4d" path="res://Assets/Graphics/Snake_spritesheet.png" id="1_uu6xs"]
 [ext_resource type="Texture2D" uid="uid://d2ikh047ixvvf" path="res://Assets/Graphics/OceanBackgroundMoreOcean.png" id="2_3dxm6"]
 [ext_resource type="Texture2D" uid="uid://dyagj52g4eyg8" path="res://Assets/Graphics/apple.png" id="2_r0du0"]
+[ext_resource type="Texture2D" uid="uid://djy88ycjw6uox" path="res://Assets/Graphics/crumpledSodaCanSmall.png" id="5_03owx"]
 [ext_resource type="PackedScene" uid="uid://yspdsse72lyw" path="res://ui.tscn" id="5_fos0i"]
 [ext_resource type="AudioStream" uid="uid://mkhrfqde72i5" path="res://Assets/Sounds/apple_bite.ogg" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://camad6v6bbmr0" path="res://game_over.tscn" id="6_trn2v"]
+[ext_resource type="Texture2D" uid="uid://dlfy8xpr6fptr" path="res://Assets/Graphics/Snake_spritesheet_black.png" id="6_wkp8b"]
 [ext_resource type="AudioStream" uid="uid://guo2uxgopxkj" path="res://Assets/Sounds/The Beach Where Dreams Die.wav" id="7_lgr22"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cm0pq"]
@@ -34,10 +36,50 @@ texture = ExtResource("2_r0du0")
 texture_region_size = Vector2i(40, 40)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wkp8b"]
+texture = ExtResource("5_03owx")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_20pc6"]
+texture = ExtResource("6_wkp8b")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 1, 1, 0.7607843)
+1:0/0 = 0
+1:0/0/modulate = Color(1, 1, 1, 0.7607843)
+2:0/0 = 0
+2:0/0/modulate = Color(1, 1, 1, 0.7607843)
+3:0/0 = 0
+3:0/0/modulate = Color(1, 1, 1, 0.7607843)
+4:0/0 = 0
+4:0/0/modulate = Color(1, 1, 1, 0.7607843)
+5:0/0 = 0
+5:0/0/modulate = Color(1, 1, 1, 0.7607843)
+6:0/0 = 0
+6:0/0/modulate = Color(1, 1, 1, 0.7607843)
+7:0/0 = 0
+0:1/0 = 0
+0:1/0/modulate = Color(1, 1, 1, 0.7607843)
+1:1/0 = 0
+1:1/0/modulate = Color(1, 1, 1, 0.7607843)
+2:1/0 = 0
+2:1/0/modulate = Color(1, 1, 1, 0.7607843)
+3:1/0 = 0
+3:1/0/modulate = Color(1, 1, 1, 0.7607843)
+4:1/0 = 0
+4:1/0/modulate = Color(1, 1, 1, 0.7607843)
+5:1/0 = 0
+5:1/0/modulate = Color(1, 1, 1, 0.7607843)
+6:1/0 = 0
+6:1/0/modulate = Color(1, 1, 1, 0.7607843)
+
 [sub_resource type="TileSet" id="TileSet_rxg2q"]
 tile_size = Vector2i(40, 40)
 sources/0 = SubResource("TileSetAtlasSource_cm0pq")
 sources/1 = SubResource("TileSetAtlasSource_fos0i")
+sources/2 = SubResource("TileSetAtlasSource_wkp8b")
+sources/3 = SubResource("TileSetAtlasSource_20pc6")
 
 [node name="Main" type="Node"]
 script = ExtResource("1_r0du0")
